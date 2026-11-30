@@ -1631,3 +1631,788 @@ body.is-android-apk .avatar-popover {
 .bb-toast.show {
     transform: translate(-50%, 0);
 }
+
+/* ==========================================================
+   TELA DE LOGIN / SPLASH ESTILO BB
+   ========================================================== */
+.login-screen {
+    position: fixed;
+    inset: 0;
+    max-width: 440px;
+    margin: 0 auto;
+    z-index: 1100;
+    background: linear-gradient(175deg, #1E6B42 0%, #113C25 52%, #07190F 100%);
+    color: #FFFFFF;
+    padding: max(28px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom)) 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+body.is-android-apk .login-screen {
+    max-width: 100%;
+}
+
+.login-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.03);
+}
+
+.login-bg-glow {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(247, 232, 42, 0.26) 0%, rgba(247, 232, 42, 0) 70%);
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.login-top-logo {
+    position: relative;
+    z-index: 2;
+}
+
+.login-top-logo img {
+    height: 40px;
+    object-fit: contain;
+}
+
+.login-bottom-stack {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.login-glass-card {
+    background: rgba(10, 28, 18, 0.68);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.login-user-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.login-avatar-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #0D2A1B;
+    border: 2px solid var(--fistu-yellow);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.login-avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.login-user-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.login-user-meta strong {
+    font-size: 1.05rem;
+}
+
+.login-user-meta span {
+    font-size: 0.82rem;
+    opacity: 0.82;
+}
+
+.login-user-row > i {
+    margin-left: auto;
+    opacity: 0.8;
+}
+
+.btn-login-yellow {
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    border-radius: 999px;
+    background: var(--fistu-yellow);
+    color: var(--fistu-yellow-text);
+    font-size: 0.96rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.login-quick-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.login-quick-btn {
+    background: rgba(10, 28, 18, 0.54);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 12px 6px;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.login-quick-btn i {
+    font-size: 1.05rem;
+}
+
+.login-quick-btn span {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.login-promo-glass {
+    background: rgba(10, 28, 18, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.login-promo-glass strong {
+    display: block;
+    font-size: 0.92rem;
+    margin-bottom: 2px;
+}
+
+.login-promo-glass p {
+    font-size: 0.76rem;
+    opacity: 0.85;
+    line-height: 1.3;
+}
+
+/* ==========================================================
+   HOME: SAIBA MAIS, BENEFÍCIOS E PERSONALIZAR TELA
+   ========================================================== */
+.btn-soft-full {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 14px;
+    border: none;
+    border-radius: 999px;
+    background: var(--fistu-green-soft);
+    color: var(--fistu-green);
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.benefits-row {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+}
+
+.benefits-row::-webkit-scrollbar {
+    display: none;
+}
+
+.benefit-tile {
+    min-width: 138px;
+    background: #F8FAFC;
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.benefit-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--fistu-green-soft);
+    color: var(--fistu-green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.benefit-tile strong {
+    font-size: 0.84rem;
+}
+
+.benefit-tile p {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+.btn-personalize-home {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(27, 94, 59, 0.25);
+    background: #FFFFFF;
+    color: var(--fistu-green);
+    font-size: 0.9rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: var(--shadow-card);
+}
+
+/* ==========================================================
+   ABA 3: EDUCAÇÃO FINANCEIRA (NO LUGAR DO SHOPPING)
+   ========================================================== */
+.edu-hero {
+    padding-bottom: 30px;
+}
+
+.edu-hero-title {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.edu-hero-sub {
+    font-size: 0.78rem;
+    opacity: 0.88;
+}
+
+.edu-stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.edu-stat-pill {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.edu-stat-pill span {
+    font-size: 0.95rem;
+}
+
+.edu-stat-pill strong {
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+
+.edu-stat-pill small {
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.edu-level-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    background: #E8F1EC;
+    padding: 4px;
+    border-radius: 14px;
+}
+
+.edu-level-btn {
+    border: none;
+    background: transparent;
+    color: #214A34;
+    padding: 9px 4px;
+    border-radius: 10px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.edu-level-btn.active {
+    background: var(--fistu-green);
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(27, 94, 59, 0.24);
+}
+
+.edu-mission-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px;
+}
+
+.edu-mission-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+}
+
+.edu-mission-info i {
+    color: var(--fistu-green);
+}
+
+.edu-mission-tag {
+    background: var(--fistu-green);
+    color: #FFFFFF;
+    font-size: 0.66rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.edu-mission-tag.done {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.edu-unit-banner {
+    width: 100%;
+    background: linear-gradient(135deg, var(--fistu-green-dark) 0%, var(--fistu-green) 100%);
+    color: #FFFFFF;
+    border-radius: 18px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.edu-unit-banner small {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    opacity: 0.85;
+    margin-bottom: 4px;
+}
+
+.edu-unit-banner h3 {
+    font-size: 1.04rem;
+    font-weight: 800;
+}
+
+.edu-guide-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    font-size: 1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.edu-stages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.edu-stage-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-card);
+}
+
+.edu-stage-node {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--fistu-green-soft);
+    color: var(--fistu-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.edu-stage-card.done .edu-stage-node {
+    background: var(--fistu-green);
+    color: #FFFFFF;
+}
+
+.edu-stage-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.edu-stage-copy strong {
+    display: block;
+    font-size: 0.88rem;
+    margin-bottom: 2px;
+}
+
+.edu-stage-copy small {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================
+   SUB-TELA ÁREA PIX & INVESTIMENTOS (ESTILO BB)
+   ========================================================== */
+.sub-sheet-body {
+    background: var(--bg-sheet);
+    border-radius: 26px 26px 0 0;
+    margin-top: -14px;
+    min-height: calc(100dvh - 64px);
+    padding: 18px 16px 40px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.invest-sheet-body {
+    background: #FFFFFF;
+    border-radius: 26px 26px 0 0;
+    margin-top: -14px;
+    min-height: calc(100dvh - 64px);
+    padding-bottom: 92px;
+}
+
+.bb-subtabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.bb-subtab {
+    background: none;
+    border: none;
+    padding: 16px 10px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    border-bottom: 2.5px solid transparent;
+    cursor: pointer;
+}
+
+.bb-subtab.active {
+    color: var(--fistu-green);
+    border-bottom-color: var(--fistu-green);
+}
+
+.inv-pane {
+    display: none;
+    padding: 18px;
+}
+
+.inv-pane.active {
+    display: block;
+}
+
+.donut-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 18px 0 26px 0;
+}
+
+.donut-ring {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: conic-gradient(var(--fistu-green) 0% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-inner {
+    width: 158px;
+    height: 158px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+    padding: 10px;
+}
+
+.donut-inner strong {
+    font-size: 0.88rem;
+}
+
+.donut-inner span {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--fistu-green);
+}
+
+.donut-inner small {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+.inv-list-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.4px;
+    padding: 8px 0;
+}
+
+.inv-row-item {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #F1F5F9;
+    padding: 14px 2px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+}
+
+.inv-row-item.clickable {
+    cursor: pointer;
+}
+
+.inv-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--fistu-green);
+    flex-shrink: 0;
+}
+
+.inv-row-ico {
+    width: 20px;
+    text-align: center;
+    color: var(--fistu-green);
+    font-size: 1rem;
+}
+
+.inv-row-copy {
+    flex: 1;
+}
+
+.inv-row-copy strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+.inv-row-copy small {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+.empty-state-box {
+    text-align: center;
+    padding: 36px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.empty-icon-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--fistu-green-soft);
+    color: var(--fistu-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+.empty-state-box p {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+.sticky-yellow-footer {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 440px;
+    background: var(--fistu-yellow);
+    padding: 0;
+    z-index: 820;
+}
+
+body.is-android-apk .sticky-yellow-footer {
+    max-width: 100%;
+}
+
+.btn-sticky-yellow {
+    width: 100%;
+    height: 54px;
+    border: none;
+    background: var(--fistu-yellow);
+    color: var(--fistu-green-dark);
+    font-size: 0.96rem;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+}
+
+/* ==========================================================
+   EDITAR PERFIL & SHEET PERFIL (IGUAL PRINTS 1 E 5 DO BB)
+   ========================================================== */
+.edit-photo-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.edit-photo-box {
+    width: 120px;
+    height: 120px;
+    border-radius: 18px;
+    background: #0D2A1B;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.edit-photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-edit-row {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #EEF2F6;
+    padding: 16px 4px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.profile-edit-row i:first-child {
+    width: 22px;
+    text-align: center;
+    color: #526071;
+    font-size: 1.05rem;
+}
+
+.profile-edit-row strong {
+    display: block;
+    font-size: 0.94rem;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.profile-edit-row span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+.profile-edit-row.danger strong,
+.profile-edit-row.danger i {
+    color: #B91C1C;
+}
+
+.profile-sheet-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.profile-sheet-avatar {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 2.5px solid var(--fistu-yellow);
+    background: #0D2A1B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.profile-sheet-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-edit-pill {
+    position: absolute;
+    bottom: -2px;
+    right: -4px;
+    width: 28px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--fistu-green);
+    color: #FFFFFF;
+    font-size: 0.68rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #FFFFFF;
+}
+
+.bb-avatar-img.custom-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

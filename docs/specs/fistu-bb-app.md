@@ -7,12 +7,16 @@ Aplicação web mobile-first do **Fistu** modelada sobre a arquitetura visual e 
 - **Frontend Mobile-Only (`www/`)**:
   - `www/index.html`, `www/styles.css`, `www/app.js`, `www/manifest.json` e `www/assets/*`.
   - **4 abas principais** acessadas pela barra flutuante inferior (`.bb-floating-nav`):
-    - **Início (`#tabInicio`)**: header verde com saldo em carrossel (`Saldo` / `Cofrinho Fistu`), toggle de privacidade (olho), pílulas rápidas (`Fazer Pix`, `Cofrinho Fistu`, `Poupança`), 4 atalhos (`Extrato`, `Investimentos`, `Pix`, `Pedir dinheiro`), card promocional Shopping, card Pix inline com contatos recentes, **Cartão Verde Fistu** com flip 3D frente/verso, gráfico **Minhas Finanças** e resumo de **Investimentos**.
-    - **Meu Fistu (`#tabMeuFistu`)**: stories circulares com borda amarela (`Crédito`, `Cofrinho`, `Seguros`, `Investim...`, `Trilha Edu`), grid 2x2 (`Conta Fistu Cash`, `Cartões`, `FistuCoins`, `Trilha Educativa`), card **Meu Cofrinho** e carrossel **Mais para você!**.
-    - **Shopping Fistu (`#tabShopping`)**: grid 2 colunas de gift cards (`Uber`, `PlayStation`, `Google Play`, `Xbox`, `Nintendo`, `Microsoft Office 365`, `Roblox`, `Free Fire`) com resgate via Saldo ou FistuCoins.
-    - **Menu (`#tabMenu`)**: lista de acessos em cards brancos arredondados com pill `Fale com o Fistu`.
-  - **Camadas sobrepostas e ergonomia mobile:**
-    - Popover flutuante do avatar (`Notificações`, `Atendimento`, `Preferências`, `Trocar de contas`, `Sair`), sub-tela `Notificações` (`#screenNotificacoes`), bottom-sheet modal reutilizável (`#sheetModalOverlay`), FAB de atendimento e toast.
+    - **Início (`#tabInicio`)**: header verde com saldo em carrossel (`Saldo` / `Cofrinho Fistu`), toggle de privacidade (olho), pílulas rápidas (`Fazer Pix`, `Cofrinho Fistu`, `Investir`), 4 atalhos (`Extrato`, `Investimentos`, `Pix`, `Educação` — sem `Pedir dinheiro`), card destaque Trilha Educativa, **Cartão Verde Fistu** com flip 3D frente/verso, gráfico **Minhas Finanças**, resumo **Meus investimentos Fistu** (com botão `Saiba mais`), carrossel **Meus benefícios** e botão `Personalizar tela`.
+    - **Meu Fistu (`#tabMeuFistu`)**: stories circulares com borda amarela (`Pix`, `Cofrinho`, `Seguros`, `Investim...`, `Educação`), grid 2x2 (`Conta Fistu Cash`, `Cartões`, `FistuCoins`, `Trilha Educativa`), card **Meu Cofrinho** e carrossel **Mais para você!**.
+    - **Educação (`#tabEducacao`, substituindo o Shopping):** header verde com métricas (`XP`, `Dias`, `Coins`, `Vidas`) e conversão de FistuCoins em saldo, seletor de 4 níveis (`Iniciante`, `Interm.`, `Analista`, `Sênior`), Missão Diária, banner da unidade ponta a ponta e lista de etapas com quizzes interativos (+20 FistuCoins e +R$ 5,00 por conclusão).
+    - **Menu (`#tabMenu`)**: lista de acessos em cards brancos arredondados (sem Shopping Fistu, com Educação Financeira e Perfil).
+  - **Telas dedicadas e camadas sobrepostas:**
+    - **Tela de Entrada/Login (`#screenLogin`):** visual glass estilo BB com avatar, conta mascarada, botão amarelo `Acessar conta` e atalhos rápidos.
+    - **Área Pix (`#screenPix`):** todo o fluxo de Pix centralizado (input de chave, contatos recentes, Transferir, Pagar QR, Minha chave e histórico de Pix).
+    - **Investimentos (`#screenInvestimentos`):** tabs `CARTEIRA` / `ASSESSORIA`, gráfico donut `Saldo Bruto Total`, lista de aplicações (`CDB Fistu 100% CDI`, `Cofrinho Fistu`) e botão fixo amarelo `INVESTIR`.
+    - **Perfil & Editar Perfil (`#screenEditarPerfil`):** sheet de perfil com avatar editável + sub-tela dedicada para escolher/excluir foto da galeria e editar nome no app e nos extratos/cartão.
+    - Popover flutuante do avatar, sub-tela `Notificações` (`#screenNotificacoes`), bottom-sheet modal reutilizável, FAB de atendimento e toast.
     - `100dvh`, `viewport-fit=cover`, `overscroll-behavior-y: none`, `touch-action: manipulation`, alvos de toque ≥ 48px, classe `body.is-android-apk` full-bleed e `window.handleAndroidBack()` para o botão Voltar físico/gesto do Android.
 - **Empacotamento Android Nativo (`.apk`):**
   - `android/app/src/main/res/mipmap-*`: ícones oficiais do Fistu.
