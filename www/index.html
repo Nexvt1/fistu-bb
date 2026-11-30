@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1B5E3B">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <title>Fistu • Conta Digital</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-shell" id="appShell">
+
+        <!-- ==========================================================
+             POPOVER DO AVATAR (IGUAL AO MENU FLUTUANTE DO BB)
+             ========================================================== -->
+        <div class="avatar-popover-backdrop" id="avatarPopoverBackdrop" onclick="fecharPopoverAvatar()"></div>
+        <div class="avatar-popover" id="avatarPopover" role="menu" aria-hidden="true">
+            <button class="popover-item" onclick="abrirNotificacoes(); fecharPopoverAvatar();">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notificações</span>
+                <span class="popover-badge" id="popoverNotifCount">10</span>
+            </button>
+            <button class="popover-item" onclick="abrirAssistente(); fecharPopoverAvatar();">
+                <i class="fa-solid fa-comment-dots"></i>
+                <span>Atendimento</span>
+            </button>
+            <button class="popover-item" onclick="abrirModalPreferencias(); fecharPopoverAvatar();">
+                <i class="fa-solid fa-user"></i>
+                <span>Preferências</span>
+            </button>
+            <button class="popover-item" onclick="alternarConta(); fecharPopoverAvatar();">
+                <i class="fa-solid fa-arrows-rotate"></i>
+                <span>Trocar de contas</span>
+            </button>
+            <button class="popover-item danger" onclick="notificar('Sessão encerrada com segurança.'); fecharPopoverAvatar();">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sair</span>
+            </button>
+        </div>
+
+        <!-- ==========================================================
+             TELA 1: INÍCIO (HOME ESTILO BB)
+             ========================================================== -->
+        <section class="tab-view active" id="tabInicio">
+            <header class="bb-hero-header">
+                <div class="bb-top-row">
+                    <div class="bb-user-left">
+                        <button class="bb-avatar-btn" onclick="togglePopoverAvatar()" aria-label="Menu da conta">
+                            <span class="bb-avatar-ring">
+                                <img src="assets/logo_icon_white.png" alt="Avatar Fistu" class="bb-avatar-img">
+                            </span>
+                            <span class="bb-avatar-badge" id="headerNotifBadge">10</span>
+                        </button>
+                        <div class="bb-user-info">
+                            <strong id="headerUserGreeting">Olá, João</strong>
+                            <span id="headerAccountLine">Ag. 2251-9 • Cc. 23992-5</span>
+                        </div>
+                    </div>
+                    <div class="bb-top-actions">
+                        <button class="bb-icon-btn" onclick="togglePrivacidade()" id="btnToggleEyeHome" aria-label="Ocultar ou mostrar saldo">
+                            <i class="fa-regular fa-eye-slash"></i>
+                        </button>
+                        <button class="bb-icon-btn" onclick="abrirBuscaGlobal()" aria-label="Pesquisar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SALDO CENTRAL (CARROSSEL) -->
+                <div class="bb-balance-block">
+                    <div class="bb-balance-label">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span id="balanceSlideLabel">Saldo</span>
+                    </div>
+                    <div class="bb-balance-value" id="heroBalanceValue">R$ ••••••</div>
+
+                    <div class="bb-hero-pills">
+                        <button class="bb-hero-pill" onclick="abrirModalPix()">Fazer Pix</button>
+                        <button class="bb-hero-pill" onclick="abrirModalCofrinho()">Cofrinho Fistu</button>
+                        <button class="bb-hero-pill" onclick="abrirModalInvestimentos()">Poupança</button>
+                    </div>
+
+                    <div class="bb-carousel-dots">
+                        <button class="dot active" onclick="trocarSlideSaldo(0)" aria-label="Saldo em conta"></button>
+                        <button class="dot" onclick="trocarSlideSaldo(1)" aria-label="Saldo Cofrinho"></button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="bb-sheet-body">
+                <!-- 4 ATALHOS RÁPIDOS -->
+                <div class="quick-grid">
+                    <button class="quick-tile" onclick="abrirModalExtrato()">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span>Extrato</span>
+                    </button>
+                    <button class="quick-tile" onclick="abrirModalInvestimentos()">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Investimentos</span>
+                    </button>
+                    <button class="quick-tile" onclick="abrirModalPix()">
+                        <i class="fa-brands fa-pix"></i>
+                        <span>Pix</span>
+                    </button>
+                    <button class="quick-tile" onclick="abrirModalDeposito()">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                        <span>Pedir dinheiro</span>
+                    </button>
+                </div>
+
+                <!-- CARD OFERTAS IMPERDÍVEIS -->
+                <div class="bb-card promo-row-card">
+                    <div class="promo-copy">
+                        <h3>Ofertas imperdíveis</h3>
+                        <p>Já viu as ofertas que esperam por você no Shopping Fistu?</p>
+                    </div>
+                    <button class="btn-bb-yellow" onclick="irParaAba('shopping')">Aproveitar</button>
+                </div>
+
+                <!-- CARD PIX RÁPIDO NA HOME -->
+                <div class="bb-card pix-home-card">
+                    <h3 class="card-title">Pix</h3>
+                    <div class="pix-inline-form">
+                        <input type="text" id="homePixKeyInput" placeholder="Digite ou cole uma chave Pix">
+                        <button class="btn-pix-send" onclick="iniciarPixDaHome()">Enviar</button>
+                    </div>
+                    <div class="pix-contacts-row">
+                        <button class="contact-chip" onclick="preencherChavePix('jae@fistu.com')">Jae</button>
+                        <button class="contact-chip" onclick="preencherChavePix('pay2all@instituicao.com')">Pay2all Instituição de Pagamento</button>
+                        <button class="contact-chip" onclick="preencherChavePix('trilha@fistu.com')">Fistu Edu</button>
+                    </div>
+                    <div class="pix-mini-actions">
+                        <button class="pix-mini-btn" onclick="abrirModalPix()">
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                            <span>Transferir</span>
+                        </button>
+                        <button class="pix-mini-btn" onclick="notificar('Leitor de QR Code pronto para uso.')">
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span>Pagar QR</span>
+                        </button>
+                        <button class="pix-mini-btn" onclick="copiarChavePropria()">
+                            <i class="fa-solid fa-key"></i>
+                            <span>Minha chave</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SEÇÃO CARTÕES (COM CARTÃO VERDE INTERATIVO FRENTE/VERSO) -->
+                <div class="section-block">
+                    <div class="section-head">
+                        <h3>Cartões</h3>
+                        <button class="link-action" onclick="virarCartao()">
+                            <i class="fa-solid fa-rotate"></i> Virar cartão
+                        </button>
+                    </div>
+
+                    <div class="fistu-card-stage" onclick="virarCartao()" title="Clique para ver frente e verso">
+                        <div class="fistu-card-inner" id="fistuCreditCard">
+                            <!-- FRENTE DO CARTÃO VERDE -->
+                            <div class="fistu-card-face fistu-card-front">
+                                <div class="card-top-logos">
+                                    <span class="card-visa">VISA</span>
+                                    <div class="card-mc" aria-hidden="true">
+                                        <span class="mc-red"></span>
+                                        <span class="mc-orange"></span>
+                                    </div>
+                                </div>
+                                <div class="card-chip-row">
+                                    <div class="card-chip">
+                                        <span></span><span></span><span></span><span></span>
+                                    </div>
+                                    <i class="fa-solid fa-wifi card-contactless"></i>
+                                    <img src="assets/logo_fistu_white.png" alt="Fistu" class="card-brand-mark">
+                                </div>
+                                <div class="card-front-bottom">
+                                    <span class="card-last4" id="cardFrontDigits">1234</span>
+                                    <strong class="card-holder" id="cardHolderName">JOÃO BOAVENTURA</strong>
+                                </div>
+                            </div>
+
+                            <!-- VERSO DO CARTÃO VERDE -->
+                            <div class="fistu-card-face fistu-card-back">
+                                <div class="card-mag-stripe"></div>
+                                <div class="card-back-body">
+                                    <div class="card-full-number">1234 &nbsp; 5678 &nbsp; 9123 &nbsp; 4567</div>
+                                    <div class="card-back-meta">
+                                        <div>
+                                            <small>VALIDADE</small>
+                                            <strong>01/31</strong>
+                                        </div>
+                                        <div>
+                                            <small>CVV</small>
+                                            <strong id="cardCvvValue">•••</strong>
+                                        </div>
+                                        <span class="card-status-pill" id="cardStatusBadge">Ativo</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-quick-controls">
+                        <button class="card-ctrl-btn" onclick="copiarNumeroCartao()">
+                            <i class="fa-regular fa-copy"></i> Copiar número
+                        </button>
+                        <button class="card-ctrl-btn" onclick="toggleBloqueioCartao()" id="btnBlockCard">
+                            <i class="fa-solid fa-lock"></i> Bloquear
+                        </button>
+                        <button class="card-ctrl-btn" onclick="toggleCvvCartao()">
+                            <i class="fa-regular fa-eye"></i> Ver CVV
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CARD MINHAS FINANÇAS (GRÁFICO COLORIDO IGUAL AO BB) -->
+                <div class="bb-card finances-card">
+                    <div class="card-head-row">
+                        <h3 class="card-title">Minhas Finanças</h3>
+                        <button class="link-action" onclick="abrirModalExtrato()">Ver extrato</button>
+                    </div>
+                    <div class="finances-chart-box">
+                        <div class="bar-col">
+                            <div class="bar-pill" style="height: 92%; background: #7C5CE6;"></div>
+                            <i class="fa-solid fa-house" style="color: #7C5CE6;"></i>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-pill" style="height: 82%; background: #F5A623;"></div>
+                            <i class="fa-solid fa-utensils" style="color: #F5A623;"></i>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-pill" style="height: 70%; background: #B8C928;"></div>
+                            <i class="fa-solid fa-graduation-cap" style="color: #9BB018;"></i>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-pill" style="height: 58%; background: #14B8A6;"></div>
+                            <i class="fa-solid fa-car" style="color: #14B8A6;"></i>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-pill" style="height: 48%; background: #3B82F6;"></div>
+                            <i class="fa-solid fa-user" style="color: #3B82F6;"></i>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-pill" style="height: 38%; background: #22C55E;"></div>
+                            <i class="fa-solid fa-briefcase-medical" style="color: #22C55E;"></i>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-pill" style="height: 30%; background: #EC4899;"></div>
+                            <i class="fa-solid fa-face-smile" style="color: #EC4899;"></i>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-pill" style="height: 22%; background: #C26B46;"></div>
+                            <i class="fa-solid fa-percent" style="color: #C26B46;"></i>
+                        </div>
+                    </div>
+                    <div class="finances-copy">
+                        <strong>Seus gastos sob controle!</strong>
+                        <p>Um jeito fácil de organizar sua vida financeira com o Fistu.</p>
+                    </div>
+                </div>
+
+                <!-- CARD MEUS INVESTIMENTOS FISTU -->
+                <div class="bb-card invest-home-card" onclick="abrirModalInvestimentos()">
+                    <h3 class="card-title">Meus investimentos Fistu</h3>
+                    <div class="invest-home-row">
+                        <div class="invest-home-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div class="invest-home-copy">
+                            <strong>Seus investimentos começam aqui</strong>
+                            <p id="homeInvestSummary">Descubra as soluções e produtos que temos pra você!</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right muted-arrow"></i>
+                    </div>
+                </div>
+            </main>
+        </section>
+
+        <!-- ==========================================================
+             TELA 2: MEU FISTU (BASEADA NA ABA "MEU BB")
+             ========================================================== -->
+        <section class="tab-view" id="tabMeuFistu">
+            <header class="bb-hero-header compact-stories">
+                <div class="bb-top-row">
+                    <h2 class="header-page-title">Meu Fistu</h2>
+                    <div class="bb-top-actions">
+                        <button class="bb-icon-btn" onclick="togglePrivacidade()" id="btnToggleEyeMeu" aria-label="Ocultar ou mostrar valores">
+                            <i class="fa-regular fa-eye-slash"></i>
+                        </button>
+                        <button class="bb-icon-btn" onclick="abrirBuscaGlobal()" aria-label="Pesquisar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STORIES CIRCULARES COM BORDA AMARELA -->
+                <div class="bb-stories-row">
+                    <button class="story-item" onclick="abrirModalDeposito()">
+                        <span class="story-circle"><i class="fa-solid fa-hand-holding-dollar"></i></span>
+                        <span>Crédito</span>
+                    </button>
+                    <button class="story-item" onclick="abrirModalCofrinho()">
+                        <span class="story-circle"><i class="fa-solid fa-piggy-bank"></i></span>
+                        <span>Cofrinho</span>
+                    </button>
+                    <button class="story-item" onclick="notificar('Fistu Proteção: seguro de conta ativo.')">
+                        <span class="story-circle"><i class="fa-solid fa-shield-halved"></i></span>
+                        <span>Seguros</span>
+                    </button>
+                    <button class="story-item" onclick="abrirModalInvestimentos()">
+                        <span class="story-circle"><i class="fa-solid fa-chart-pie"></i></span>
+                        <span>Investim...</span>
+                    </button>
+                    <button class="story-item" onclick="abrirModalTrilha()">
+                        <span class="story-circle"><i class="fa-solid fa-graduation-cap"></i></span>
+                        <span>Trilha Edu</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="bb-sheet-body">
+                <!-- GRID 2 COLUNAS DE RESUMO (CONTA, CARTÕES, FISTUCOINS, TRILHA) -->
+                <div class="meu-summary-grid">
+                    <button class="summary-card" onclick="abrirModalExtrato()">
+                        <div class="summary-top">
+                            <span>Conta Fistu Cash</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                        <div class="summary-bottom">
+                            <small>Saldo</small>
+                            <strong id="meuBalanceVal">R$ ••••••</strong>
+                        </div>
+                    </button>
+
+                    <button class="summary-card" onclick="irParaAba('inicio')">
+                        <div class="summary-top">
+                            <span>Cartões</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                        <div class="summary-bottom">
+                            <small>Limite disponível</small>
+                            <strong id="meuLimitVal">R$ ••••••</strong>
+                        </div>
+                    </button>
+
+                    <button class="summary-card" onclick="irParaAba('shopping')">
+                        <div class="summary-top">
+                            <span>FistuCoins</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                        <div class="summary-bottom">
+                            <small>Saldo total</small>
+                            <strong id="meuCoinsVal">••••••</strong>
+                        </div>
+                    </button>
+
+                    <button class="summary-card" onclick="abrirModalTrilha()">
+                        <div class="summary-top">
+                            <span>Trilha Educativa</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                        <div class="summary-bottom">
+                            <small>Nível atual</small>
+                            <strong id="meuTrailVal">Iniciante • 0 XP</strong>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- GESTÃO FINANCEIRA -->
+                <div class="section-block">
+                    <div class="section-head">
+                        <h3>Gestão Financeira</h3>
+                        <button class="link-action" onclick="abrirModalCofrinho()">Ver mais</button>
+                    </div>
+                    <button class="bb-card cofrinho-row-card" onclick="abrirModalCofrinho()">
+                        <div class="cofrinho-icon"><i class="fa-solid fa-piggy-bank"></i></div>
+                        <div class="cofrinho-copy">
+                            <strong>Meu Cofrinho</strong>
+                            <p id="meuCofrinhoDesc">Junte dinheiro de forma simples e segura para atingir suas metas.</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right muted-arrow"></i>
+                    </button>
+                </div>
+
+                <!-- MAIS PARA VOCÊ! (CARROSSEL DE BANNERS) -->
+                <div class="section-block">
+                    <div class="section-head">
+                        <h3>Mais para você!</h3>
+                    </div>
+                    <div class="mais-carousel">
+                        <div class="mais-banner banner-gold" onclick="abrirModalInvestimentos()">
+                            <span class="mais-tag">Fistu Rende Fácil</span>
+                            <div class="mais-content">
+                                <h4>Saldo parado? Aqui ele rende!</h4>
+                                <p>Com o <strong>Fistu Rende Fácil</strong>, seu saldo rende automaticamente até 100% do CDI, sem custo extra e com liquidez diária.</p>
+                            </div>
+                        </div>
+
+                        <div class="mais-banner banner-lime" onclick="abrirModalTrilha()">
+                            <span class="mais-tag dark">Educação Financeira</span>
+                            <div class="mais-content dark">
+                                <h4>Aprenda e ganhe FistuCoins!</h4>
+                                <p>Complete módulos rápidos da Trilha Fistu e converta <strong>FistuCoins</strong> em saldo real ou gift cards no Shopping.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </section>
+
+        <!-- ==========================================================
+             TELA 3: SHOPPING FISTU (BASEADA NO "SHOPPING BB")
+             ========================================================== -->
+        <section class="tab-view" id="tabShopping">
+            <header class="bb-hero-header slim">
+                <div class="bb-top-row">
+                    <h2 class="header-page-title">Shopping Fistu</h2>
+                    <div class="bb-top-actions">
+                        <button class="bb-icon-btn" onclick="notificar('Você possui ' + appState.coins + ' FistuCoins disponíveis para desconto.')" aria-label="Mais opções">
+                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="bb-sheet-body">
+                <div class="shopping-grid" id="shoppingGrid">
+                    <!-- Renderizado via JS -->
+                </div>
+            </main>
+        </section>
+
+        <!-- ==========================================================
+             TELA 4: MENU (BASEADA NO "MENU BB")
+             ========================================================== -->
+        <section class="tab-view" id="tabMenu">
+            <header class="bb-hero-header slim">
+                <div class="bb-top-row">
+                    <div class="bb-user-left">
+                        <button class="bb-avatar-btn" onclick="togglePopoverAvatar()" aria-label="Menu da conta">
+                            <span class="bb-avatar-ring">
+                                <img src="assets/logo_icon_white.png" alt="Avatar Fistu" class="bb-avatar-img">
+                            </span>
+                            <span class="bb-avatar-badge" id="menuNotifBadge">10</span>
+                        </button>
+                        <div class="bb-user-info">
+                            <strong id="menuUserGreeting">Olá, João</strong>
+                            <span id="menuAccountLine">Ag. 2251-9 • Cc. 23992-5</span>
+                        </div>
+                    </div>
+                    <div class="bb-top-actions">
+                        <button class="bb-icon-btn" onclick="abrirBuscaGlobal()" aria-label="Pesquisar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                        <button class="bb-icon-btn" onclick="abrirModalPreferencias()" aria-label="Preferências">
+                            <i class="fa-solid fa-sliders"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="bb-sheet-body">
+                <button class="pill-outline-btn" onclick="abrirAssistente()">Fale com o Fistu</button>
+
+                <div class="menu-list">
+                    <button class="menu-row-card" onclick="abrirAssistente()">
+                        <i class="fa-solid fa-comment-dots"></i><span>Atendimento</span><i class="fa-solid fa-chevron-right arrow"></i>
+                    </button>
+                    <button class="menu-row-card" onclick="abrirModalExtrato()">
+                        <i class="fa-solid fa-money-bill-wave"></i><span>Conta corrente</span><i class="fa-solid fa-chevron-right arrow"></i>
+                    </button>
+                    <button class="menu-row-card" onclick="irParaAba('inicio')">
+                        <i class="fa-solid fa-credit-card"></i><span>Cartões</span><i class="fa-solid fa-chevron-right arrow"></i>
+                    </button>
+                    <button class="menu-row-card" onclick="abrirModalCofrinho()">
+                        <i class="fa-solid fa-piggy-bank"></i><span>Poupança & Cofrinho</span><i class="fa-solid fa-chevron-right arrow"></i>
+                    </button>
+                    <button class="menu-row-card" onclick="abrirModalPix()">
+                        <i class="fa-brands fa-pix"></i><span>Pix</span><i class="fa-solid fa-chevron-right arrow"></i>
+                    </button>
+                    <button class="menu-row-card" onclick="abrirModalInvestimentos()">
+                        <i class="fa-solid fa-chart-line"></i><span>Investimentos</span><i class="fa-solid fa-chevron-right arrow"></i>
+                    </button>
+                    <button class="menu-row-card" onclick="irParaAba('meu')">
+                        <i class="fa-solid fa-chart-column"></i><span>Meu Cash</span><i class="fa-solid fa-chevron-right arrow"></i>
+                    </button>
+                    <button class="menu-row-card" onclick="irParaAba('shopping')">
+                        <i class="fa-solid fa-bag-shopping"></i><span>Shopping Fistu</span><i class="fa-solid fa-chevron-right arrow"></i>
+                    </button>
+                    <button class="menu-row-card" onclick="abrirModalTrilha()">
+                        <i class="fa-solid fa-graduation-cap"></i><span>Trilha Educativa</span><i class="fa-solid fa-chevron-right arrow"></i>
+                    </button>
+                    <button class="menu-row-card" onclick="notificar('Previdência Fistu: simulação disponível em breve.')">
+                        <i class="fa-solid fa-file-shield"></i><span>Previdência</span><i class="fa-solid fa-chevron-right arrow"></i>
+                    </button>
+                    <button class="menu-row-card" onclick="abrirModalPreferencias()">
+                        <i class="fa-solid fa-sliders"></i><span>Meus limites & Preferências</span><i class="fa-solid fa-chevron-right arrow"></i>
+                    </button>
+                    <button class="menu-row-card logout-row" onclick="notificar('Sessão encerrada com segurança.')">
+                        <i class="fa-solid fa-right-from-bracket"></i><span>Sair</span><i class="fa-solid fa-chevron-right arrow"></i>
+                    </button>
+                </div>
+            </main>
+        </section>
+
+        <!-- ==========================================================
+             SUB-TELA: NOTIFICAÇÕES (IGUAL AO PRINT DE NOTIFICAÇÕES BB)
+             ========================================================== -->
+        <section class="sub-screen" id="screenNotificacoes" aria-hidden="true">
+            <header class="bb-hero-header slim">
+                <div class="bb-top-row">
+                    <div class="sub-header-left">
+                        <button class="bb-icon-btn" onclick="fecharNotificacoes()" aria-label="Voltar">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <h2 class="header-page-title">Notificações</h2>
+                    </div>
+                    <div class="bb-top-actions">
+                        <button class="bb-icon-btn" onclick="marcarTodasLidas()" title="Marcar todas como lidas">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button class="bb-icon-btn" onclick="abrirModalPreferencias()" title="Configurações">
+                            <i class="fa-solid fa-gear"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="notif-sheet-body">
+                <button class="notif-pending-row" onclick="notificar('Nenhuma pendência de confirmação no momento.')">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <div>
+                        <strong>Pendências de confirmação</strong>
+                        <span>Clique para consultar suas pendências</span>
+                    </div>
+                </button>
+
+                <div class="notif-search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="notifSearchInput" placeholder="Pesquisar..." oninput="renderNotificacoes()">
+                </div>
+
+                <div id="notifListContainer"></div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             BOTÃO FLUTUANTE (FAB) ASSISTENTE FISTU
+             ========================================================== -->
+        <button class="bb-fab" onclick="abrirAssistente()" aria-label="Assistente Fistu">
+            <i class="fa-solid fa-comment-dots"></i>
+        </button>
+
+        <!-- ==========================================================
+             BARRA DE NAVEGAÇÃO INFERIOR FLUTUANTE (FLOATING PILL BB)
+             ========================================================== -->
+        <nav class="bb-floating-nav" aria-label="Navegação principal">
+            <button class="nav-pill-btn active" data-tab="inicio" onclick="irParaAba('inicio')">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </button>
+            <button class="nav-pill-btn" data-tab="meu" onclick="irParaAba('meu')">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Meu Fistu</span>
+            </button>
+            <button class="nav-pill-btn" data-tab="shopping" onclick="irParaAba('shopping')">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>Shopping</span>
+            </button>
+            <button class="nav-pill-btn" data-tab="menu" onclick="irParaAba('menu')">
+                <i class="fa-solid fa-bars"></i>
+                <span>Menu</span>
+            </button>
+        </nav>
+
+        <!-- ==========================================================
+             MODAL GENÉRICO BOTTOM-SHEET (PIX, EXTRATO, COFRINHO, ETC.)
+             ========================================================== -->
+        <div class="sheet-modal-overlay" id="sheetModalOverlay" onclick="fecharModalSeFundo(event)">
+            <div class="sheet-modal-box" role="dialog" aria-modal="true">
+                <div class="sheet-handle"></div>
+                <div class="sheet-modal-head">
+                    <h3 id="sheetModalTitle">Título</h3>
+                    <button class="sheet-close-btn" onclick="fecharModal()" aria-label="Fechar">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="sheet-modal-content" id="sheetModalContent"></div>
+            </div>
+        </div>
+
+        <!-- TOAST FLUTUANTE -->
+        <div class="bb-toast" id="bbToast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

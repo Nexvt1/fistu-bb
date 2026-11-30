@@ -1,0 +1,208 @@
+name: Build FistuBB APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compile and Sign FistuBB.apk
+        run: |
+          set -e
+          SDK="$ANDROID_SDK_ROOT"
+          BT="$(ls -d "$SDK"/build-tools/* | sort -V | tail -n 1)"
+          ANDROID_JAR="$(find "$SDK/platforms" -name android.jar | sort -V | tail -n 1)"
+
+          WORK="/tmp/fistubb-build"
+          rm -rf "$WORK"
+          mkdir -p "$WORK/src/br/com/fistu/bb" "$WORK/res/values" "$WORK/assets" "$WORK/obj" "$WORK/dex"
+
+          cp -r www/* "$WORK/assets/"
+          for d in android/app/src/main/res/mipmap-*; do
+            [ "$(basename "$d")" = "mipmap-anydpi-v26" ] && continue
+            cp -r "$d" "$WORK/res/"
+          done
+
+          cat > "$WORK/res/values/strings.xml" <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <string name="app_name">Fistu</string>
+          </resources>
+          EOF
+
+          cat > "$WORK/AndroidManifest.xml" <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+              package="br.com.fistu.bb"
+              android:versionCode="1"
+              android:versionName="1.0">
+              <uses-sdk android:minSdkVersion="22" android:targetSdkVersion="34" />
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+              <application
+                  android:label="@string/app_name"
+                  android:icon="@mipmap/ic_launcher"
+                  android:roundIcon="@mipmap/ic_launcher_round"
+                  android:theme="@android:style/Theme.NoTitleBar"
+                  android:hardwareAccelerated="true"
+                  android:usesCleartextTraffic="true">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:screenOrientation="portrait"
+                      android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode"
+                      android:windowSoftInputMode="adjustResize">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat > "$WORK/src/br/com/fistu/bb/MainActivity.java" <<'EOF'
+          package br.com.fistu.bb;
+
+          import android.app.Activity;
+          import android.graphics.Color;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.view.View;
+          import android.view.Window;
+          import android.view.WindowManager;
+          import android.webkit.ValueCallback;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+
+          public class MainActivity extends Activity {
+              private WebView webView;
+
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  requestWindowFeature(Window.FEATURE_NO_TITLE);
+
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                      Window window = getWindow();
+                      window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+                      window.setStatusBarColor(Color.parseColor("#1B5E3B"));
+                      window.setNavigationBarColor(Color.parseColor("#FFFFFF"));
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                          View decor = window.getDecorView();
+                          decor.setSystemUiVisibility(decor.getSystemUiVisibility() | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+                      }
+                  }
+
+                  webView = new WebView(this);
+                  webView.setBackgroundColor(Color.parseColor("#F4F6F9"));
+                  webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+                  webView.setVerticalScrollBarEnabled(false);
+
+                  WebSettings ws = webView.getSettings();
+                  ws.setJavaScriptEnabled(true);
+                  ws.setDomStorageEnabled(true);
+                  ws.setDatabaseEnabled(true);
+                  ws.setAllowFileAccess(true);
+                  ws.setAllowContentAccess(true);
+                  ws.setLoadWithOverviewMode(true);
+                  ws.setUseWideViewPort(true);
+                  ws.setSupportZoom(false);
+                  ws.setBuiltInZoomControls(false);
+                  ws.setDisplayZoomControls(false);
+                  ws.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+
+                  webView.setWebChromeClient(new WebChromeClient());
+                  webView.setWebViewClient(new WebViewClient() {
+                      @Override
+                      public void onPageFinished(WebView view, String url) {
+                          super.onPageFinished(view, url);
+                          view.evaluateJavascript("document.body.classList.add('is-android-apk');", null);
+                      }
+                  });
+
+                  setContentView(webView);
+                  webView.loadUrl("file:///android_asset/index.html");
+              }
+
+              @Override
+              public void onBackPressed() {
+                  if (webView != null) {
+                      webView.evaluateJavascript(
+                          "(function(){ return window.handleAndroidBack ? window.handleAndroidBack() : 'exit'; })()",
+                          new ValueCallback<String>() {
+                              @Override
+                              public void onReceiveValue(String value) {
+                                  if (value == null || !value.contains("handled")) {
+                                      if (webView.canGoBack()) {
+                                          webView.goBack();
+                                      } else {
+                                          MainActivity.super.onBackPressed();
+                                      }
+                                  }
+                              }
+                          }
+                      );
+                  } else {
+                      super.onBackPressed();
+                  }
+              }
+          }
+          EOF
+
+          "$BT/aapt2" compile --dir "$WORK/res" -o "$WORK/compiled_res.zip"
+          "$BT/aapt2" link -o "$WORK/unaligned.apk" \
+            -I "$ANDROID_JAR" \
+            --manifest "$WORK/AndroidManifest.xml" \
+            --min-sdk-version 22 \
+            --target-sdk-version 34 \
+            -A "$WORK/assets" \
+            --java "$WORK/src" \
+            "$WORK/compiled_res.zip"
+
+          javac -source 1.8 -target 1.8 -encoding UTF-8 \
+            -bootclasspath "$ANDROID_JAR" \
+            -d "$WORK/obj" \
+            "$WORK/src/br/com/fistu/bb/MainActivity.java" \
+            "$WORK/src/br/com/fistu/bb/R.java"
+
+          java -cp "$BT/lib/d8.jar" com.android.tools.r8.D8 \
+            --lib "$ANDROID_JAR" \
+            --output "$WORK/dex" \
+            $(find "$WORK/obj" -name '*.class')
+
+          jar -uf "$WORK/unaligned.apk" -C "$WORK/dex" classes.dex
+          "$BT/zipalign" -f -p 4 "$WORK/unaligned.apk" "$WORK/aligned.apk"
+
+          keytool -genkeypair -v \
+            -keystore "$WORK/fistubb.keystore" \
+            -alias fistubbkey -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass fistu123 -keypass fistu123 \
+            -dname "CN=FistuBB, OU=Fintech, O=FistuTecnologia, L=RioDeJaneiro, S=RJ, C=BR"
+
+          java -jar "$BT/lib/apksigner.jar" sign \
+            --ks "$WORK/fistubb.keystore" \
+            --ks-pass pass:fistu123 \
+            --key-pass pass:fistu123 \
+            --out FistuBB.apk \
+            "$WORK/aligned.apk"
+
+      - name: Upload FistuBB.apk Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FistuBB-APK
+          path: FistuBB.apk
