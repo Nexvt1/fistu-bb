@@ -12,6 +12,7 @@ Aplicação web mobile-first do **Fistu** modelada sobre a arquitetura visual e 
     - **Educação (`#tabEducacao`, substituindo o Shopping):** header verde com métricas (`XP`, `Dias`, `Coins`, `Vidas`) e conversão de FistuCoins em saldo, seletor de 4 níveis (`Iniciante`, `Interm.`, `Analista`, `Sênior`), Missão Diária, banner da unidade ponta a ponta e lista de etapas com quizzes interativos (+20 FistuCoins e +R$ 5,00 por conclusão).
     - **Menu (`#tabMenu`)**: lista de acessos em cards brancos arredondados (sem Shopping Fistu, com Educação Financeira e Perfil).
   - **Telas dedicadas e camadas sobrepostas:**
+    - **Tela de Loading / Splash Screen (`#screenSplash`):** exibida na abertura do app (~1.45s) com ícone e wordmark Fistu, brilho dourado animado, barra de progresso linear e fade-out suave para Login/Home.
     - **Tela de Entrada/Login (`#screenLogin`):** visual glass estilo BB com avatar, conta mascarada, botão amarelo `Acessar conta` e atalhos rápidos.
     - **Área Pix (`#screenPix`):** todo o fluxo de Pix centralizado (input de chave, contatos recentes, Transferir, Pagar QR, Minha chave e histórico de Pix).
     - **Investimentos (`#screenInvestimentos`):** tabs `CARTEIRA` / `ASSESSORIA`, gráfico donut `Saldo Bruto Total`, lista de aplicações (`CDB Fistu 100% CDI`, `Cofrinho Fistu`) e botão fixo amarelo `INVESTIR`.

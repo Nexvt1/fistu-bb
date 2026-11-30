@@ -2416,3 +2416,139 @@ body.is-android-apk .sticky-yellow-footer {
     height: 100%;
     object-fit: cover;
 }
+
+/* ==========================================================
+   TELA DE LOADING / SPLASH SCREEN NATIVA
+   ========================================================== */
+.splash-screen {
+    position: fixed;
+    inset: 0;
+    max-width: 440px;
+    margin: 0 auto;
+    z-index: 2000;
+    background: linear-gradient(165deg, #1F6E44 0%, #13472C 55%, #092114 100%);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: max(48px, env(safe-area-inset-top)) 24px max(30px, env(safe-area-inset-bottom)) 24px;
+    overflow: hidden;
+    transition: opacity 0.42s ease, transform 0.42s ease;
+}
+
+body.is-android-apk .splash-screen {
+    max-width: 100%;
+}
+
+.splash-screen.fade-out {
+    opacity: 0;
+    transform: scale(1.04);
+    pointer-events: none;
+}
+
+.splash-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(247, 232, 42, 0.22) 0%, rgba(247, 232, 42, 0) 70%);
+    top: 28%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: splashPulse 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.splash-center {
+    margin: auto 0;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 240px;
+}
+
+.splash-logo-ring {
+    width: 82px;
+    height: 82px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(247, 232, 42, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+    animation: splashPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.splash-wordmark {
+    height: 34px;
+    object-fit: contain;
+}
+
+.splash-progress-track {
+    width: 100%;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+.splash-progress-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #F7E82A 0%, #FFFFFF 100%);
+    animation: splashLoadBar 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.splash-status {
+    font-size: 0.78rem;
+    font-weight: 600;
+    opacity: 0.86;
+    letter-spacing: 0.2px;
+}
+
+.splash-footer {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    opacity: 0.72;
+}
+
+.splash-footer i {
+    color: var(--fistu-yellow);
+    font-size: 0.72rem;
+}
+
+@keyframes splashPop {
+    from { opacity: 0; transform: scale(0.84) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes splashPulse {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.85; }
+    50% { transform: translateX(-50%) scale(1.12); opacity: 1; }
+}
+
+@keyframes splashLoadBar {
+    0% { width: 0%; }
+    45% { width: 58%; }
+    85% { width: 92%; }
+    100% { width: 100%; }
+}

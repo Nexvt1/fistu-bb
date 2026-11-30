@@ -863,4 +863,22 @@ window.handleAndroidBack = function () {
     return 'exit';
 };
 
-document.addEventListener('DOMContentLoaded', renderAll);
+function iniciarSplashScreen() {
+    const splash = document.getElementById('screenSplash');
+    const status = document.getElementById('splashStatusText');
+    if (!splash) return;
+
+    setTimeout(() => {
+        if (status) status.textContent = 'Carregando saldo e trilha...';
+    }, 650);
+
+    setTimeout(() => {
+        splash.classList.add('fade-out');
+        setTimeout(() => { splash.style.display = 'none'; }, 440);
+    }, 1450);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderAll();
+    iniciarSplashScreen();
+});
